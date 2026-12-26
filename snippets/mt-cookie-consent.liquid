@@ -1,0 +1,85 @@
+{% style %}
+  #mtw-cookie-banner {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 999;
+    background: #15110c;
+    color: #FFFFFF;
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+    font-size: 14px;
+  }
+  #mtw-cookie-banner p { margin: 0; max-width: 560px; opacity: 0.85; }
+  #mtw-cookie-banner a { color: #F2A33D; }
+  #mtw-cookie-banner .mtw-cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+  #mtw-cookie-banner button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  #mtw-cookie-accept { background: #F2A33D; color: #16110a; }
+  #mtw-cookie-reject { background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.3) !important; }
+  @media (max-width: 600px) {
+    #mtw-cookie-banner { flex-direction: column; text-align: center; }
+  }
+{% endstyle %}
+
+<div id="mtw-cookie-banner" style="display:none;" role="dialog" aria-live="polite">
+  <p>Usamos cookies para medir visitas y mejorar la web. Puedes aceptarlas o rechazarlas — si las rechazas, seguimos sin problema, solo que no mediremos tu visita. Más info en nuestra <a href="/policies/privacy-policy" target="_blank" rel="noopener">política de privacidad</a>.</p>
+  <div class="mtw-cookie-actions">
+    <button type="button" id="mtw-cookie-reject">Rechazar</button>
+    <button type="button" id="mtw-cookie-accept">Aceptar</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'volta_cookie_consent';
+
+  function loadTiktokPixel() {
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"], ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } }; for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]); ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e }, ttq.load = function (e, n) { var r = "https://analytics.tiktok.com/i18n/pixel/events.js", o = n && n.partner; ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date, ttq._o = ttq._o || {}, ttq._o[e] = n || {}; n = document.createElement("script"); n.type = "text/javascript", n.async = !0, n.src = r + "?sdkid=" + e + "&lib=" + t; e = document.getElementsByTagName("script")[0]; e.parentNode.insertBefore(n, e) };
+      ttq.load('DCO13GRC77UD6RBJVTFG');
+      ttq.page();
+    }(window, document, 'ttq');
+  }
+
+  function getConsent() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function setConsent(value) {
+    try { localStorage.setItem(KEY, value); } catch (e) { /* sin almacenamiento, seguimos sin romper nada */ }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var banner = document.getElementById('mtw-cookie-banner');
+    var acceptBtn = document.getElementById('mtw-cookie-accept');
+    var rejectBtn = document.getElementById('mtw-cookie-reject');
+    var consent = getConsent();
+
+    if (consent === 'accepted') {
+      loadTiktokPixel();
+    } else if (consent !== 'rejected') {
+      if (banner) banner.style.display = 'flex';
+    }
+
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+      setConsent('accepted');
+      if (banner) banner.style.display = 'none';
+      loadTiktokPixel();
+    });
+    if (rejectBtn) rejectBtn.addEventListener('click', function () {
+      setConsent('rejected');
+      if (banner) banner.style.display = 'none';
+    });
+  });
+})();
+</script>
