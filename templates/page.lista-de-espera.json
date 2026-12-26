@@ -1,0 +1,85 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mt-waitlist-hero",
+      "settings": {
+        "bg_color": "#15110c",
+        "text_color": "#FFFFFF",
+        "accent_color": "#F2A33D",
+        "heading_font": "oswald_n7",
+        "badge_text": "Próximamente · Lista de espera",
+        "titulo": "Dale la VOLTA a tu piso. Sin taladro, sin cables, sin casero.",
+        "subtitulo": "Kits de iluminación recargable que montas tú mismo en 10 minutos — y te llevas cuando te mudes.",
+        "cta_texto": "Apúntate a la lista de espera",
+        "padding_top": 64,
+        "padding_bottom": 48
+      }
+    },
+    "kits": {
+      "type": "mt-waitlist-kits",
+      "settings": {
+        "bg_color": "#1c160f",
+        "text_color": "#FFFFFF",
+        "accent_color": "#F2A33D",
+        "card_bg": "#241c13",
+        "eyebrow": "Elige tu habitación",
+        "titulo": "3 kits, un solo interruptor",
+        "subtitulo": "Ahorras frente a comprar cada pieza suelta. Elige el tuyo y te avisamos en cuanto esté disponible.",
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "blocks": {
+        "k1": {
+          "type": "kit",
+          "settings": {
+            "nombre": "Rincón",
+            "precio": "39€",
+            "descripcion": "Para un solo punto de luz: escritorio, lectura o esa esquina que siempre está a oscuras.",
+            "incluye": "1 aplique magnético recargable\n1 barra LED con sensor",
+            "destacado": false
+          }
+        },
+        "k2": {
+          "type": "kit",
+          "settings": {
+            "nombre": "Habitación",
+            "precio": "79€",
+            "descripcion": "El pack completo para tu habitación: luz general, de lectura y de paso, sin un solo cable visto.",
+            "incluye": "2 apliques magnéticos recargables\n1 lámpara de mesa recargable\n1 barra LED con sensor",
+            "destacado": true
+          }
+        },
+        "k3": {
+          "type": "kit",
+          "settings": {
+            "nombre": "Piso entero",
+            "precio": "149€",
+            "descripcion": "Para quien quiere resolverlo todo de una vez: salón, habitación y pasillo.",
+            "incluye": "4 apliques magnéticos recargables\n2 lámparas de mesa recargables\n2 barras LED con sensor",
+            "destacado": false
+          }
+        }
+      },
+      "block_order": ["k1", "k2", "k3"]
+    },
+    "form": {
+      "type": "mt-waitlist-form",
+      "settings": {
+        "bg_color": "#15110c",
+        "text_color": "#FFFFFF",
+        "accent_color": "#F2A33D",
+        "card_bg": "#1f1811",
+        "titulo": "Sé de los primeros en tenerlo",
+        "subtitulo": "Te avisamos en cuanto esté disponible para comprar, con un precio especial de lanzamiento.",
+        "boton_texto": "Avísame",
+        "consentimiento_texto": "Acepto recibir el aviso de lanzamiento por email y he leído la",
+        "consentimiento_link_texto": "política de privacidad",
+        "mensaje_exito": "¡Listo! Te avisaremos en cuanto puedas comprarlo.",
+        "disclaimer": "Aún no está a la venta. Apúntate y te avisamos antes que nadie — sin compromiso, sin cobrar nada.",
+        "padding_top": 64,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": ["hero", "kits", "form"]
+}

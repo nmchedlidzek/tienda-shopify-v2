@@ -1,0 +1,161 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .mtw-form-card {
+    max-width: 560px;
+    margin: 0 auto;
+    background: {{ section.settings.card_bg }};
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+  }
+  #shopify-section-{{ section.id }} .mtw-form-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  #shopify-section-{{ section.id }} .mtw-form-sub {
+    opacity: 0.72;
+    font-size: 14px;
+    margin: 0 0 28px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-select {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-pill {
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: {{ section.settings.text_color }};
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-pill[aria-pressed="true"] {
+    background: {{ section.settings.accent_color }};
+    border-color: {{ section.settings.accent_color }};
+    color: #16110a;
+  }
+  #shopify-section-{{ section.id }} .mtw-email-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  #shopify-section-{{ section.id }} .mtw-email-row input[type="email"] {
+    flex: 1;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+    color: {{ section.settings.text_color }};
+    font-size: 15px;
+  }
+  #shopify-section-{{ section.id }} .mtw-email-row button {
+    background: {{ section.settings.accent_color }};
+    color: #16110a;
+    border: none;
+    font-weight: 700;
+    padding: 0 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #shopify-section-{{ section.id }} .mtw-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    font-size: 12.5px;
+    opacity: 0.75;
+    line-height: 1.4;
+  }
+  #shopify-section-{{ section.id }} .mtw-consent a { color: {{ section.settings.accent_color }}; }
+  #shopify-section-{{ section.id }} .mtw-consent input { margin-top: 3px; flex-shrink: 0; }
+  #shopify-section-{{ section.id }} .mtw-disclaimer {
+    margin-top: 22px;
+    font-size: 12px;
+    opacity: 0.55;
+  }
+  #shopify-section-{{ section.id }} .mtw-success,
+  #shopify-section-{{ section.id }} .mtw-error {
+    display: none;
+    font-size: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  #shopify-section-{{ section.id }} .mtw-success { background: rgba(80,200,120,0.15); color: #7CE2A0; }
+  #shopify-section-{{ section.id }} .mtw-error { background: rgba(220,90,90,0.15); color: #FF9A9A; }
+  #shopify-section-{{ section.id }}[data-mtw-state="success"] .mtw-form-fields { display: none; }
+  #shopify-section-{{ section.id }}[data-mtw-state="success"] .mtw-success { display: block; }
+  #shopify-section-{{ section.id }}[data-mtw-state="error"] .mtw-error { display: block; }
+{% endstyle %}
+
+<section id="mtw-form" class="mtw-section" data-mtw-form-section data-mtw-state="idle">
+  <div class="mt-container">
+    <div class="mtw-form-card">
+      <h2 class="mtw-form-title">{{ section.settings.titulo }}</h2>
+      <p class="mtw-form-sub">{{ section.settings.subtitulo }}</p>
+
+      <div class="mtw-success">{{ section.settings.mensaje_exito }}</div>
+      <div class="mtw-error">Algo ha fallado. Prueba otra vez o escríbenos directamente.</div>
+
+      <div class="mtw-form-fields">
+        <div class="mtw-kit-select" data-mtw-kit-pills>
+          <button type="button" class="mtw-kit-pill" data-mtw-pill="rincon" aria-pressed="false">Rincón</button>
+          <button type="button" class="mtw-kit-pill" data-mtw-pill="habitacion" aria-pressed="true">Habitación</button>
+          <button type="button" class="mtw-kit-pill" data-mtw-pill="piso-entero" aria-pressed="false">Piso entero</button>
+        </div>
+
+        {% form 'customer', novalidate: 'novalidate', id: 'mtw-customer-form' %}
+          <input type="hidden" name="contact[tags]" data-mtw-tags-field value="lista-espera, kit-habitacion">
+          <input type="hidden" name="contact[accepts_marketing]" value="true">
+          {% if form.posted_successfully? %}
+            <script>document.currentScript.closest('[data-mtw-form-section]').dataset.mtwState = 'success';</script>
+          {% endif %}
+          <div class="mtw-email-row">
+            <input type="email" name="contact[email]" placeholder="tu@email.com" required>
+            <button type="submit">{{ section.settings.boton_texto }}</button>
+          </div>
+          <label class="mtw-consent">
+            <input type="checkbox" required>
+            <span>{{ section.settings.consentimiento_texto }} <a href="/policies/privacy-policy" target="_blank" rel="noopener">{{ section.settings.consentimiento_link_texto }}</a>.</span>
+          </label>
+        {% endform %}
+      </div>
+
+      <p class="mtw-disclaimer">{{ section.settings.disclaimer }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MT Waitlist Form",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#15110c" },
+    { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#FFFFFF" },
+    { "type": "color", "id": "accent_color", "label": "Color de acento", "default": "#F2A33D" },
+    { "type": "color", "id": "card_bg", "label": "Fondo de la tarjeta", "default": "#1f1811" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Sé de los primeros en tenerlo" },
+    { "type": "textarea", "id": "subtitulo", "label": "Subtítulo", "default": "Te avisamos en cuanto esté disponible para comprar, con un precio especial de lanzamiento." },
+    { "type": "text", "id": "boton_texto", "label": "Texto del botón", "default": "Avísame" },
+    { "type": "textarea", "id": "consentimiento_texto", "label": "Texto de consentimiento", "default": "Acepto recibir el aviso de lanzamiento por email y he leído la" },
+    { "type": "text", "id": "consentimiento_link_texto", "label": "Texto del enlace a privacidad", "default": "política de privacidad" },
+    { "type": "textarea", "id": "mensaje_exito", "label": "Mensaje de éxito", "default": "¡Listo! Te avisaremos en cuanto puedas comprarlo." },
+    { "type": "textarea", "id": "disclaimer", "label": "Aviso legal visible", "default": "Aún no está a la venta. Apúntate y te avisamos antes que nadie — sin compromiso, sin cobrar nada." },
+    { "type": "range", "id": "padding_top", "label": "Espacio arriba", "min": 0, "max": 120, "step": 4, "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Espacio abajo", "min": 0, "max": 120, "step": 4, "default": 80 }
+  ]
+}
+{% endschema %}

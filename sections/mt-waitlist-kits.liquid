@@ -1,0 +1,186 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kits-head {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 40px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kits-eyebrow {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 12px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kits-title {
+    font-size: clamp(26px, 3.4vw, 38px);
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kits-sub {
+    opacity: 0.75;
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} .mtw-kits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit {
+    position: relative;
+    background: {{ section.settings.card_bg }};
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 32px 26px;
+    display: flex;
+    flex-direction: column;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit.is-popular {
+    border-color: {{ section.settings.accent_color }};
+    box-shadow: 0 0 0 1px {{ section.settings.accent_color }};
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-badge {
+    position: absolute; top: -13px; left: 26px;
+    background: {{ section.settings.accent_color }};
+    color: #16110a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-desc {
+    font-size: 14px;
+    opacity: 0.7;
+    margin: 0 0 20px;
+    min-height: 40px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-price {
+    font-size: 34px;
+    font-weight: 700;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-price-note {
+    font-size: 12px;
+    opacity: 0.6;
+    margin: 0 0 22px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-includes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 26px;
+    font-size: 14px;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-includes li {
+    padding: 7px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    opacity: 0.85;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit-btn {
+    margin-top: auto;
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid {{ section.settings.accent_color }};
+    color: {{ section.settings.accent_color }};
+    font-weight: 700;
+    font-size: 15px;
+    padding: 13px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #shopify-section-{{ section.id }} .mtw-kit.is-popular .mtw-kit-btn {
+    background: {{ section.settings.accent_color }};
+    color: #16110a;
+  }
+  @media (max-width: 849px) {
+    #shopify-section-{{ section.id }} .mtw-kits-grid { grid-template-columns: 1fr; }
+  }
+{% endstyle %}
+
+<section class="mtw-section">
+  <div class="mt-container">
+    <div class="mtw-kits-head">
+      <span class="mtw-kits-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="mtw-kits-title">{{ section.settings.titulo }}</h2>
+      <p class="mtw-kits-sub">{{ section.settings.subtitulo }}</p>
+    </div>
+    <div class="mtw-kits-grid">
+      {% for block in section.blocks %}
+        <div class="mtw-kit{% if block.settings.destacado %} is-popular{% endif %}" {{ block.shopify_attributes }}>
+          {% if block.settings.destacado %}<span class="mtw-kit-badge">Más popular</span>{% endif %}
+          <h3 class="mtw-kit-name">{{ block.settings.nombre }}</h3>
+          <p class="mtw-kit-desc">{{ block.settings.descripcion }}</p>
+          <div class="mtw-kit-price-row">
+            <span class="mtw-kit-price">{{ block.settings.precio }}</span>
+          </div>
+          <p class="mtw-kit-price-note">Precio previsto de lanzamiento — aún no a la venta</p>
+          <ul class="mtw-kit-includes">
+            {% assign incluye_lines = block.settings.incluye | newline_to_br | split: '<br />' %}
+            {% for line in incluye_lines %}
+              {% if line != blank %}<li>{{ line | strip }}</li>{% endif %}
+            {% endfor %}
+          </ul>
+          <button type="button" class="mtw-kit-btn" data-mtw-elegir-kit="{{ block.settings.nombre | handleize }}">
+            Avísame cuando salga
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MT Waitlist Kits",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#1c160f" },
+    { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#FFFFFF" },
+    { "type": "color", "id": "accent_color", "label": "Color de acento", "default": "#F2A33D" },
+    { "type": "color", "id": "card_bg", "label": "Fondo de las tarjetas", "default": "#241c13" },
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño superior", "default": "Elige tu habitación" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "3 kits, un solo interruptor" },
+    { "type": "textarea", "id": "subtitulo", "label": "Subtítulo", "default": "Ahorras frente a comprar cada pieza suelta. Elige el tuyo y te avisamos en cuanto esté disponible." },
+    { "type": "range", "id": "padding_top", "label": "Espacio arriba", "min": 0, "max": 120, "step": 4, "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Espacio abajo", "min": 0, "max": 120, "step": 4, "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "kit",
+      "name": "Kit",
+      "settings": [
+        { "type": "text", "id": "nombre", "label": "Nombre del kit", "default": "Rincón" },
+        { "type": "textarea", "id": "descripcion", "label": "Descripción corta", "default": "Para un solo punto de luz: escritorio, lectura o esa esquina que siempre está a oscuras." },
+        { "type": "text", "id": "precio", "label": "Precio previsto", "default": "39€" },
+        { "type": "textarea", "id": "incluye", "label": "Qué incluye (una línea por elemento)", "default": "1 aplique magnético recargable\n1 barra LED con sensor" },
+        { "type": "checkbox", "id": "destacado", "label": "Marcar como 'más popular'", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MT Waitlist Kits",
+      "blocks": [
+        { "type": "kit", "settings": { "nombre": "Rincón", "precio": "39€", "descripcion": "Para un solo punto de luz: escritorio, lectura o esa esquina que siempre está a oscuras.", "incluye": "1 aplique magnético recargable\n1 barra LED con sensor" } },
+        { "type": "kit", "settings": { "nombre": "Habitación", "precio": "79€", "descripcion": "El pack completo para tu habitación: luz general, de lectura y de paso, sin un solo cable visto.", "incluye": "2 apliques magnéticos recargables\n1 lámpara de mesa recargable\n1 barra LED con sensor", "destacado": true } },
+        { "type": "kit", "settings": { "nombre": "Piso entero", "precio": "149€", "descripcion": "Para quien quiere resolverlo todo de una vez: salón, habitación y pasillo.", "incluye": "4 apliques magnéticos recargables\n2 lámparas de mesa recargables\n2 barras LED con sensor" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

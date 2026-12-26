@@ -1,0 +1,240 @@
+{{ section.settings.heading_font | font_face: font_display: 'swap' }}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .mtw-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  #shopify-section-{{ section.id }} .mtw-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: {{ section.settings.accent_color }};
+    display: inline-block;
+  }
+  #shopify-section-{{ section.id }} .mtw-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  #shopify-section-{{ section.id }} .mtw-h1 {
+    font-family: {{ section.settings.heading_font.family }}, sans-serif;
+    font-weight: {{ section.settings.heading_font.weight }};
+    font-style: {{ section.settings.heading_font.style }};
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+  }
+  #shopify-section-{{ section.id }} .mtw-h1 em {
+    font-style: normal;
+    color: {{ section.settings.accent_color }};
+  }
+  #shopify-section-{{ section.id }} .mtw-sub {
+    font-size: 18px;
+    line-height: 1.5;
+    opacity: 0.78;
+    max-width: 480px;
+    margin: 0 0 32px;
+  }
+  #shopify-section-{{ section.id }} .mtw-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: {{ section.settings.accent_color }};
+    color: #16110a;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 16px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  #shopify-section-{{ section.id }} .mtw-cta:hover { filter: brightness(1.08); }
+
+  /* --- Demo habitación fría/cálida --- */
+  #shopify-section-{{ section.id }} .mtw-demo {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #1b2130;
+  }
+  #shopify-section-{{ section.id }} .mtw-room {
+    position: absolute; inset: 0;
+    transition: background 0.7s ease, filter 0.7s ease;
+  }
+  #shopify-section-{{ section.id }} .mtw-room.is-cold {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(210,225,255,0.35), transparent 55%),
+      linear-gradient(180deg, #2b3550 0%, #1b2130 55%, #171b26 100%);
+    filter: saturate(0.85) brightness(0.95);
+  }
+  #shopify-section-{{ section.id }} .mtw-room.is-warm {
+    background:
+      radial-gradient(ellipse at 30% 70%, rgba(255,176,90,0.55), transparent 60%),
+      radial-gradient(ellipse at 75% 40%, rgba(255,140,60,0.28), transparent 55%),
+      linear-gradient(180deg, #3a2515 0%, #26180f 55%, #1c130c 100%);
+    filter: saturate(1.1) brightness(1.05);
+  }
+  #shopify-section-{{ section.id }} .mtw-silhouette {
+    position: absolute;
+    opacity: 0.9;
+  }
+  #shopify-section-{{ section.id }} .mtw-window {
+    position: absolute; top: 8%; right: 10%;
+    width: 26%; height: 46%;
+    border: 6px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.03);
+  }
+  #shopify-section-{{ section.id }} .mtw-bed {
+    position: absolute; left: 8%; bottom: 6%;
+    width: 48%; height: 22%;
+    background: rgba(0,0,0,0.25);
+    border-radius: 10px;
+  }
+  #shopify-section-{{ section.id }} .mtw-lamp-glow {
+    position: absolute; left: 60%; bottom: 14%;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    transition: background 0.7s ease, box-shadow 0.7s ease;
+    transform: translate(-50%, 0);
+  }
+  #shopify-section-{{ section.id }} .mtw-room.is-cold .mtw-lamp-glow {
+    background: rgba(140,150,170,0.25);
+    box-shadow: none;
+  }
+  #shopify-section-{{ section.id }} .mtw-room.is-warm .mtw-lamp-glow {
+    background: radial-gradient(circle, rgba(255,200,120,0.9), rgba(255,160,70,0.35) 60%, transparent 75%);
+    box-shadow: 0 0 60px 30px rgba(255,160,70,0.35);
+  }
+  #shopify-section-{{ section.id }} .mtw-lamp-base {
+    position: absolute; left: 60%; bottom: 14%;
+    width: 10px; height: 46px;
+    background: #0c0d10;
+    border-radius: 2px;
+    transform: translate(-50%, 0);
+  }
+  #shopify-section-{{ section.id }} .mtw-lamp-shade {
+    position: absolute; left: 60%; bottom: calc(14% + 42px);
+    width: 44px; height: 26px;
+    border-radius: 6px 6px 16px 16px;
+    transform: translate(-50%, 0);
+  }
+  #shopify-section-{{ section.id }} .mtw-room.is-cold .mtw-lamp-shade { background: #2a2e38; }
+  #shopify-section-{{ section.id }} .mtw-room.is-warm .mtw-lamp-shade { background: #e8a85c; }
+
+  #shopify-section-{{ section.id }} .mtw-toggle-wrap {
+    position: absolute;
+    left: 50%; bottom: 20px;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(10,10,12,0.55);
+    backdrop-filter: blur(6px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  #shopify-section-{{ section.id }} .mtw-toggle-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+  }
+  #shopify-section-{{ section.id }} .mtw-switch {
+    position: relative;
+    width: 52px; height: 28px;
+    border-radius: 999px;
+    background: #44485a;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  #shopify-section-{{ section.id }} .mtw-switch[aria-pressed="true"] { background: {{ section.settings.accent_color }}; }
+  #shopify-section-{{ section.id }} .mtw-switch::after {
+    content: '';
+    position: absolute; top: 3px; left: 3px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s ease;
+  }
+  #shopify-section-{{ section.id }} .mtw-switch[aria-pressed="true"]::after { transform: translateX(24px); }
+
+  @media (max-width: 849px) {
+    #shopify-section-{{ section.id }} .mtw-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .mtw-room,
+    #shopify-section-{{ section.id }} .mtw-lamp-glow,
+    #shopify-section-{{ section.id }} .mtw-switch::after {
+      transition: none !important;
+    }
+  }
+{% endstyle %}
+
+<section class="mtw-section" data-mtw-hero>
+  <div class="mt-container">
+    <div class="mtw-grid">
+      <div>
+        <span class="mtw-badge">{{ section.settings.badge_text }}</span>
+        <h1 class="mtw-h1">{{ section.settings.titulo }}</h1>
+        <p class="mtw-sub">{{ section.settings.subtitulo }}</p>
+        <a href="#mtw-form" class="mtw-cta">{{ section.settings.cta_texto }}</a>
+      </div>
+      <div class="mtw-demo">
+        <div class="mtw-room is-cold" data-mtw-room>
+          <div class="mtw-window"></div>
+          <div class="mtw-bed"></div>
+          <div class="mtw-lamp-glow"></div>
+          <div class="mtw-lamp-base"></div>
+          <div class="mtw-lamp-shade"></div>
+        </div>
+        <div class="mtw-toggle-wrap">
+          <span class="mtw-toggle-label" data-mtw-toggle-label>Luz fría</span>
+          <button type="button" class="mtw-switch" data-mtw-switch aria-pressed="false" aria-label="Cambiar entre luz fría y luz cálida"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ 'mt-waitlist.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "MT Waitlist Hero",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#15110c" },
+    { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#FFFFFF" },
+    { "type": "color", "id": "accent_color", "label": "Color de acento (ámbar)", "default": "#F2A33D" },
+    { "type": "font_picker", "id": "heading_font", "label": "Tipografía del titular", "default": "oswald_n7" },
+    { "type": "text", "id": "badge_text", "label": "Texto de la etiqueta superior", "default": "Próximamente · Lista de espera" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Dale la VOLTA a tu piso. Sin taladro, sin cables, sin casero." },
+    { "type": "textarea", "id": "subtitulo", "label": "Subtítulo", "default": "Kits de iluminación recargable que montas tú mismo en 10 minutos — y te llevas cuando te mudes." },
+    { "type": "text", "id": "cta_texto", "label": "Texto del botón", "default": "Apúntate a la lista de espera" },
+    { "type": "range", "id": "padding_top", "label": "Espacio arriba", "min": 0, "max": 120, "step": 4, "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Espacio abajo", "min": 0, "max": 120, "step": 4, "default": 48 }
+  ]
+}
+{% endschema %}
