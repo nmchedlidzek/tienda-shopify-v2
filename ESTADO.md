@@ -952,3 +952,70 @@ Catálogo total ahora: 15 productos (6 Boxeo + 9 Fitness y Recuperación).
 
 Precios y costes de estos 5, igual que los 10 anteriores, son
 estimados de mercado — pendiente de proveedor real en AutoDS.
+
+## PIVOTE: VOLTA — kits de iluminación recargable (fase de validación)
+
+Tienda de boxeo/fitness no vendió nada. Nuevo concepto, aprobado por el
+usuario: "Dale la VOLTA a tu piso. Sin taladro, sin cables, sin casero." —
+kits de iluminación recargable para pisos de alquiler. Público 20-40 años.
+Catálogo de boxeo (15 productos, 2 colecciones) sigue intacto y en la
+tienda en vivo — retirada pendiente de más adelante (punto 2 del plan,
+no ejecutado aún).
+
+**Decisión del usuario: primero validar demanda con una lista de espera,
+sin vender ni gastar nada en proveedor todavía.** BigBuy descartado (cuota
+no compensa; su aplique "Lamal" es luz fría 6000K, no vale). Kit Habitación
+corregido: 2 apliques (no 1).
+
+Página de lista de espera construida y YA PUBLICADA como página oculta
+(visibilidad "Oculto", no indexada ni enlazada desde ningún sitio):
+- `sections/mt-waitlist-hero.liquid`: interruptor CSS de luz fría→cálida
+  (sin fotos IA, con fallback prefers-reduced-motion), titular, CTA.
+- `sections/mt-waitlist-kits.liquid`: 3 kits con precio "previsto" — Rincón
+  39€, Habitación 79€ (destacado, 2 apliques + 1 lámpara mesa + 1 barra LED),
+  Piso entero 149€ — cada uno con botón "Avísame cuando salga".
+- `sections/mt-waitlist-form.liquid`: formulario nativo de Shopify
+  (`{% form 'customer' %}`, sin servicio externo), casilla de consentimiento
+  enlazando a `/policies/privacy-policy`, guarda kit elegido + origen
+  (utm_source tiktok/instagram) como tags del cliente.
+- `assets/mt-waitlist.js`: wiring del interruptor, captura de utm_source,
+  selección de kit.
+- `templates/page.lista-de-espera.json`: ensambla las 3 secciones.
+- Página creada por el usuario en Shopify Admin con plantilla
+  `lista-de-espera`, visibilidad "Oculto" (URL directa da 404 a público;
+  solo visible vía editor de temas en modo admin).
+- Archivos subidos TANTO al tema en vivo (166158106713, con permiso
+  explícito del usuario — solo archivos nuevos sin usar, cero cambio
+  visible) COMO a un tema sin publicar nuevo: "VOLTA - Lista de espera
+  (borrador)" id 171673223257 (ya no imprescindible, pero sigue existiendo).
+
+Vista previa (solo como admin logueado, vía editor de temas):
+https://voltaaaa-store.myshopify.com/admin/themes/166158106713/editor?previewPath=/pages/lista-de-espera
+
+Pendiente: publicar la página en visible cuando el usuario dé el OK
+(actualmente deliberadamente oculta, "no cobres nada / aún no a la venta").
+
+## App propia creada (reemplaza a driveee/AutoDS)
+
+El usuario creó su propia app vía el nuevo panel de desarrolladores
+(dev.shopify.com/dashboard), nombre "MyVolta admin":
+- Client ID: `1b8a26e186a21720e5bfa90d404c8e41`
+- Client Secret: se lo guarda el usuario (empieza por `shpss_`); hay que
+  pedírselo de nuevo cada vez que se pierda el contenedor/sesión.
+- Scopes configurados vía `shopify.app.toml` + `shopify app deploy`
+  (`use_legacy_install_flow = true`, scopes: read/write products, files,
+  legal_policies, publications, shipping, discounts, content,
+  online_store_navigation).
+- Instalada en la tienda real (hay que usar el enlace de autorización
+  manual `https://voltaaaa-store.myshopify.com/admin/oauth/authorize?...`
+  si el botón "Instalar app" del panel la instala por error en una tienda
+  de desarrollo distinta — ya pasó una vez).
+- Token se obtiene con POST a
+  `https://voltaaaa-store.myshopify.com/admin/oauth/access_token`
+  (`grant_type=client_credentials` + client_id + client_secret). Caduca
+  en ~24h igual que antes — repetir la llamada cuando falle.
+- Dominio real myshopify.com de la tienda (confirmado vía GraphQL
+  `shop { myshopifyDomain }`): `autods-user-store-27923-ndpmhhbj.myshopify.com`
+  — "voltaaaa-store" es solo el handle corto de admin.shopify.com. Para
+  llamadas a la API/CLI, usar siempre `voltaaaa-store.myshopify.com` (ambos
+  resuelven a la misma tienda).
