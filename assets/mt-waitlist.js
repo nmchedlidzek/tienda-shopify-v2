@@ -1,15 +1,14 @@
 (function () {
   function initToggle() {
     var btn = document.querySelector('[data-mtw-switch]');
-    var room = document.querySelector('[data-mtw-room]');
+    var demo = document.querySelector('[data-mtw-demo]');
     var label = document.querySelector('[data-mtw-toggle-label]');
-    if (!btn || !room) return;
+    if (!btn || !demo) return;
     btn.addEventListener('click', function () {
-      var isWarm = room.classList.contains('is-warm');
-      room.classList.toggle('is-warm', !isWarm);
-      room.classList.toggle('is-cold', isWarm);
+      var isWarm = demo.dataset.mtwState === 'warm';
+      demo.dataset.mtwState = isWarm ? 'cold' : 'warm';
       btn.setAttribute('aria-pressed', String(!isWarm));
-      if (label) label.textContent = !isWarm ? 'Luz cálida' : 'Luz fría';
+      if (label) label.textContent = !isWarm ? 'Luz cálida (después)' : 'Luz fría (antes)';
     });
   }
 
