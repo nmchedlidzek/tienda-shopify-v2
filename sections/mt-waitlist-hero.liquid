@@ -1,4 +1,4 @@
-{{ section.settings.heading_font | font_face: font_display: 'swap' }}
+<style>{{ section.settings.heading_font | font_face: font_display: 'swap' }}</style>
 
 {% style %}
   #shopify-section-{{ section.id }} {
@@ -43,6 +43,7 @@
     line-height: 1.04;
     letter-spacing: -0.01em;
     margin: 0 0 20px;
+    color: {{ section.settings.text_color }};
   }
   #shopify-section-{{ section.id }} .mtw-h1 em {
     font-style: normal;
@@ -54,6 +55,7 @@
     opacity: 0.78;
     max-width: 480px;
     margin: 0 0 32px;
+    color: {{ section.settings.text_color }};
   }
   #shopify-section-{{ section.id }} .mtw-cta {
     display: inline-flex;
