@@ -1,0 +1,133 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin: 0 0 10px;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-titulo {
+    font-size: clamp(26px, 3.4vw, 38px);
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: {{ section.settings.text_color }};
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-sub {
+    font-size: 16px;
+    opacity: 0.75;
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-header { text-align: center; }
+  #shopify-section-{{ section.id }} .mtw-ba-slider {
+    position: relative;
+    max-width: 880px;
+    margin: 0 auto;
+    aspect-ratio: 3/2;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: ew-resize;
+    user-select: none;
+    touch-action: pan-y;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-after-wrap {
+    position: absolute; inset: 0;
+    width: 50%;
+    overflow: hidden;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-after-wrap .mtw-ba-img {
+    width: var(--mtw-ba-full-width, 880px);
+    max-width: none;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-handle {
+    position: absolute; top: 0; bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: #fff;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-handle::after {
+    content: '⟷';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px; height: 44px;
+    background: #fff;
+    color: #16110a;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-label {
+    position: absolute;
+    bottom: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .mtw-ba-label-before { left: 14px; }
+  #shopify-section-{{ section.id }} .mtw-ba-label-after { right: 14px; }
+  #shopify-section-{{ section.id }} .mtw-ba-note {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.55;
+    margin: 16px 0 0;
+  }
+{% endstyle %}
+
+<section class="mtw-section" data-mtw-before-after>
+  <div class="mt-container">
+    <div class="mtw-ba-header">
+      <p class="mtw-ba-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="mtw-ba-titulo">{{ section.settings.titulo }}</h2>
+      <p class="mtw-ba-sub">{{ section.settings.subtitulo }}</p>
+    </div>
+    <div class="mtw-ba-slider" data-mtw-ba-slider>
+      <img class="mtw-ba-img" src="{{ 'mt-waitlist-room-warm.jpg' | asset_url }}" alt="Habitación con luz cálida" loading="lazy">
+      <div class="mtw-ba-after-wrap" data-mtw-ba-after>
+        <img class="mtw-ba-img" src="{{ 'mt-waitlist-room-cold.jpg' | asset_url }}" alt="Habitación con luz fría de techo" loading="lazy">
+      </div>
+      <div class="mtw-ba-handle" data-mtw-ba-handle></div>
+      <span class="mtw-ba-label mtw-ba-label-before">Antes</span>
+      <span class="mtw-ba-label mtw-ba-label-after">Después</span>
+    </div>
+    <p class="mtw-ba-note">{{ section.settings.nota }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MT Waitlist Antes/Después",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#1c160f" },
+    { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#FFFFFF" },
+    { "type": "color", "id": "accent_color", "label": "Color de acento", "default": "#F2A33D" },
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño superior", "default": "La misma habitación" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Arrastra y compara" },
+    { "type": "textarea", "id": "subtitulo", "label": "Subtítulo", "default": "Misma habitación, mismos muebles — solo cambia la luz." },
+    { "type": "textarea", "id": "nota", "label": "Nota pequeña debajo", "default": "Ambiente ilustrativo con lámparas cálidas de referencia. El producto final puede variar ligeramente." }
+  ]
+}
+{% endschema %}

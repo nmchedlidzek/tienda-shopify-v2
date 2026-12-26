@@ -15,6 +15,20 @@
         "padding_bottom": 48
       }
     },
+    "antes-despues": {
+      "type": "mt-waitlist-before-after",
+      "settings": {
+        "bg_color": "#1c160f",
+        "text_color": "#FFFFFF",
+        "accent_color": "#F2A33D",
+        "eyebrow": "La misma habitación",
+        "titulo": "Arrastra y compara",
+        "subtitulo": "Misma habitación, mismos muebles — solo cambia la luz.",
+        "nota": "Ambiente ilustrativo con lámparas cálidas de referencia. El producto final puede variar ligeramente.",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
     "kits": {
       "type": "mt-waitlist-kits",
       "settings": {
@@ -81,5 +95,5 @@
       }
     }
   },
-  "order": ["hero", "kits", "form"]
+  "order": ["hero", "antes-despues", "kits", "form"]
 }
